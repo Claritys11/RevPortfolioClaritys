@@ -1,24 +1,73 @@
 [
   {
     "id": "das-badung-interactive-flood-story-idn-times",
-    "title": "DAS Badung — Interactive Flood Story (IDN Times)",
-    "description": "",
+    "title": "DAS Badung — Interactive Flood Story",
+    "description": "<h2>Overview</h2><p>An external design-support engagement for IDN Times' interactive DAS Badung flood story. This case study focuses on my credited contribution to the presentation of the interactive package, rather than retelling the editorial narrative itself.</p><h2>My role</h2><p>The publication credits Elang Dimas Syadewa as “Desain Support.” My role was to support the visual presentation of the interactive story within a broader editorial and production collaboration. I do not claim sole authorship of the reporting, data, maps, or published story.</p><h2>Contribution and collaborative scope</h2><p>The stories, reporting, geographic data, and other production components were collaborative. My credited role is presented here as design support for the interactive editorial package; this project entry does not assign individual ownership of the project-level technical features.</p><h2>Published work and status</h2><p>The live IDN Times page is available through the project link. Alternative delivery paths documented in the source repository should not be read as completed releases unless separately verified.</p>",
+    "descriptionFormat": "html",
+    "summary": "Credited Desain Support for IDN Times’ interactive DAS Badung flood story, supporting the visual presentation within a broader editorial collaboration.",
     "imageUrl": "/assets/uploads/ccbc94ee-841d-4069-843d-9bb74fd71464-das-peta.jpg",
-    "projectUrl": "https://github.com/Claritys11/das-badung-interaktif",
+    "projectUrl": "https://page.idntimes.com/insidenesia/ekologis-denpasar",
     "category": "Interactive Journalism",
     "tags": [
       "React",
       "TypeScript",
-      "MapLibre",
+      "MapLibre GL",
+      "MapTiler",
+      "GeoJSON",
       "Scrollytelling",
-      "Data Journalism",
-      "Framer"
-    ]
+      "Data Journalism"
+    ],
+    "projectType": "external",
+    "status": "completed",
+    "role": "Desain Support",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "MapLibre GL",
+      "MapTiler",
+      "GeoJSON",
+      "Vite",
+      "Motion"
+    ],
+    "deliverables": [
+      "Design support for the visual presentation of the published interactive editorial package",
+      "Collaborative production support credited as Desain Support"
+    ],
+    "links": [
+      {
+        "label": "Published story — IDN Times",
+        "url": "https://page.idntimes.com/insidenesia/ekologis-denpasar"
+      },
+      {
+        "label": "Source repository",
+        "url": "https://github.com/Claritys11/das-badung-interaktif"
+      }
+    ],
+    "credits": [
+      {
+        "name": "Elang Dimas Syadewa",
+        "role": "Desain Support"
+      }
+    ],
+    "external": {
+      "client": "IDN Times",
+      "engagementType": "External Commission",
+      "scope": [
+        "Design support for the visual presentation of IDN Times' interactive DAS Badung flood story.",
+        "Collaborative production support within the credited editorial and interactive package."
+      ],
+      "fee": {
+        "amount": 1000000,
+        "currency": "IDR",
+        "publiclyVisible": true
+      }
+    }
   },
   {
     "id": "cachyos-niri-daily-driver-linux-desktop",
     "title": "CachyOS + niri — Daily-Driver Linux Desktop",
-    "description": "",
+    "description": "A personal daily-driver Linux desktop centered on CachyOS and the niri Wayland compositor. The setup's listed tools also include Quickshell and fish; this entry describes a personal system configuration rather than a separately distributed desktop application.",
+    "summary": "A personal CachyOS desktop setup built around niri on Wayland, with Quickshell and fish in the toolset.",
     "imageUrl": "/assets/uploads/24b996d4-126f-4ff6-b8df-2cba42072f27-desktop-safe.jpg",
     "projectUrl": null,
     "category": "Linux Setup",
@@ -29,12 +78,19 @@
       "Wayland",
       "Quickshell",
       "fish"
-    ]
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "personal",
+      "contextLabel": "Personal Linux desktop"
+    }
   },
   {
     "id": "mic-bot-class-accountability-bot",
     "title": "MIC Bot — Class Accountability Bot",
-    "description": "",
+    "description": "<h2>Overview</h2><p>MIC Bot is a Discord assistant for class groups, presented in its public repository as a prototype for the Moklet Idea Challenge (MIC). It focuses on commitments, dues, payment follow-ups, and class information, using polite Indonesian and Javanese language styles for reminders.</p><h2>Documented workflows</h2><p>The repository describes commitment tracking, dues and cash records, payment-proof review, CSV export, optional Google Sheets reporting, chat summaries, competition listings, personal reminders, and class-related Q&amp;A. These capabilities are described by the project README; this case study does not imply they have all been independently validated in a production deployment.</p><h2>Technology and status</h2><p>The prototype is documented as Bun and strict TypeScript with discord.js v14, MongoDB/Mongoose, Zod, OpenRouter, and Docker Compose. The README says the Discord bot runs on a test server, while a pilot and demo preparation are ongoing. WhatsApp integration is not live and is off by default. The project is categorized as internal competition work; no competition placement is claimed.</p>",
+    "descriptionFormat": "html",
+    "summary": "A MIC competition prototype for class commitments, dues, and reminders, documented as a Bun, TypeScript, discord.js, and MongoDB Discord assistant.",
     "imageUrl": "/assets/uploads/333986bf-39b0-4294-87a2-c9a635d3c7ed-mic-repo.jpg",
     "projectUrl": "https://github.com/Claritys11/mic-bot-akuntabilitas",
     "category": "Competition Prototype",
@@ -45,12 +101,18 @@
       "MongoDB",
       "OpenRouter",
       "LLM"
-    ]
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "competition"
+    }
   },
   {
     "id": "islet-dynamic-island-for-linux",
     "title": "Islet — Dynamic Island for Linux",
-    "description": "",
+    "description": "<h2>Overview</h2><p>Islet is an open-source, Dynamic Island-inspired desktop overlay for Linux Wayland sessions. Its repository describes a set of compact widgets for media controls and synced lyrics, a visualizer, Pomodoro timer, checklist, file shelf, weather, calendar, and file finder.</p><h2>Implementation</h2><p>The interface is built with QML on Quickshell 0.2 or newer and targets Wayland compositors using layer-shell. The README lists niri, Hyprland, Sway, KDE Plasma, river, Wayfire, and labwc, and says GNOME, X11, Windows, and macOS are not supported. Music integration uses MPRIS; lyrics can use LRCLIB, with an optional Spicetify bridge for Spicy Lyrics.</p><h2>Scope and limitations</h2><p>The repository identifies clipboard history and HUDs as missing. Compatibility and stability beyond the documented compositor targets are not claimed here.</p>",
+    "descriptionFormat": "html",
+    "summary": "An open-source QML and Quickshell overlay for Wayland desktops, combining media controls with small productivity and system widgets.",
     "imageUrl": "/assets/uploads/3729f439-1222-4c84-90db-3afe330fc41e-project-islet.png",
     "projectUrl": "https://github.com/Claritys11/islet",
     "category": "Open Source",
@@ -61,12 +123,17 @@
       "niri",
       "Hyprland",
       "Linux"
-    ]
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "open-source"
+    }
   },
   {
     "id": "homelab-self-hosted-deployment-platform",
     "title": "Homelab — Self-Hosted Deployment Platform",
-    "description": "",
+    "description": "A personal homelab deployment environment organized around Coolify and Docker, with Traefik and Cloudflare Tunnel among the listed infrastructure components. It reflects hands-on self-hosting and deployment configuration on a CachyOS-based system, rather than a standalone product or hosted service. The existing project record also lists systemd-nspawn as part of this environment.",
+    "summary": "A personal self-hosted deployment environment using Coolify, Docker, Traefik, and Cloudflare Tunnel on a CachyOS homelab.",
     "imageUrl": "/assets/uploads/72ea6e9e-57cf-4eac-91e2-d563d862c4ea-coolify.jpg",
     "projectUrl": null,
     "category": "Infrastructure",
@@ -77,7 +144,12 @@
       "Cloudflare Tunnel",
       "systemd-nspawn",
       "CachyOS"
-    ]
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "personal",
+      "contextLabel": "Personal homelab project"
+    }
   },
   {
     "id": "orbit-bioenergy-impact-tracker",
@@ -93,7 +165,12 @@
       "QR Traceability",
       "Recharts",
       "Sustainability"
-    ]
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "competition",
+      "contextLabel": "JA WE Challenge 2026"
+    }
   },
   {
     "id": "internext-xi-international-class-hub",
@@ -109,23 +186,68 @@
       "Prisma",
       "PostgreSQL",
       "CMS"
-    ]
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "school",
+      "contextLabel": "Class hub"
+    }
   },
   {
     "id": "e-pilketos-school-council-e-voting",
     "title": "E-Pilketos — School Council E-Voting",
-    "description": "Token-based e-voting system for the SMK Telkom Malang student council (OSIS) election. Students vote with one-time tokens; admins manage elections and candidates, generate per-student tokens with email delivery, follow a live results dashboard and review an audit log. Hardened with rate limiting, upload signature checks and secure sessions, and self-hosted with Docker behind a Cloudflare Tunnel.",
+    "description": "<h2>Overview</h2><p>An election-management and e-voting application for the Ketua OSIS election at SMK Telkom Malang. It brings candidate and election setup, voter-token distribution, the student voting flow, and administrative monitoring into one web application.</p><h2>Context and objective</h2><p>School elections require organizers to coordinate candidates, voter eligibility, election status, and participation. E-Pilketos digitizes those operational steps with one-time tokens and an admin dashboard that exposes token delivery and voting status without making the operator download plaintext voter tokens.</p><h2>Election workflow</h2><p>Administrators configure elections and candidates, select a standard candidate-list format or the weighted five-candidate format, generate voter tokens, and open the election after setup. Students validate a token, choose a candidate, and submit one vote. A token is checked and marked used so it cannot be reused. Token email delivery and Google Sheets status synchronization are optional integrations that require configuration.</p><h2>Data separation and weighted mode</h2><p>The database keeps voter and token metadata in VotingToken records, while Vote records store the election, selected candidate, and (for weighted elections) voter group rather than a voter or token identifier. Weighted mode supports OSIS, MPK, and GURU groups, whose group-level vote percentages contribute 40%, 30%, and 30% to the final score. This is an application-level separation; it is not a claim of cryptographic or independently audited anonymity.</p><h2>Technical highlights</h2><p>Built with Next.js 16, TypeScript, Auth.js Credentials, Prisma, and PostgreSQL. The repository documents Docker Compose deployment, rate limiting, upload-signature validation, secure session cookies, audit logging, optional SMTP or Gmail API delivery, optional Google Sheets synchronization, and local or Supabase candidate-image storage.</p><h2>Current status</h2><p>The public repository states that formal automated tests have not yet been created and that load testing, user acceptance testing, and school production-infrastructure preparation remain. Those items are not presented as completed outcomes here.</p>",
+    "descriptionFormat": "html",
+    "summary": "An OSIS election app for managing candidates, one-time voter tokens, student voting, and administrative results with Next.js, Auth.js, Prisma, and PostgreSQL.",
     "imageUrl": "/assets/uploads/31a722d6-5c82-40c4-acea-dae8d61fc5c3-project-pilketos.png",
     "projectUrl": "https://pilketos.clarityz.my.id/",
-    "category": "Web Application",
+    "category": "School Election Platform",
     "tags": [
       "Next.js 16",
+      "TypeScript",
       "Auth.js",
       "Prisma",
       "PostgreSQL",
-      "Docker",
       "E-Voting"
-    ]
+    ],
+    "projectType": "internal",
+    "technologies": [
+      "Next.js 16",
+      "TypeScript",
+      "Auth.js Credentials",
+      "Prisma",
+      "PostgreSQL",
+      "Docker Compose",
+      "SMTP / Gmail API"
+    ],
+    "deliverables": [
+      "Election and candidate administration for the student council vote",
+      "One-time voter-token generation, validation, delivery, and status tracking",
+      "Student voting flow and live administrative dashboard",
+      "Audit log and optional Google Sheets synchronization"
+    ],
+    "links": [
+      {
+        "label": "Source repository",
+        "url": "https://github.com/Claritys11/web-pilketos"
+      },
+      {
+        "label": "Project website",
+        "url": "https://pilketos.clarityz.my.id/"
+      }
+    ],
+    "internal": {
+      "context": "school",
+      "contextLabel": "School council election",
+      "organization": "SMK Telkom Malang",
+      "objective": "Support a school election workflow from candidate and election setup through token-based voting and administrative result monitoring.",
+      "contributions": [
+        "Built election and candidate administration, token management, and the student voting interface.",
+        "Implemented one-time token validation and administrative tracking for token use and email delivery.",
+        "Added dashboard statistics, audit logging, rate limiting, and upload-signature validation.",
+        "Documented optional email, Google Sheets, storage, and Docker Compose integrations."
+      ]
+    }
   },
   {
     "id": "panduan-kuliah-luar-negeri-beasiswa-fully-funded-untuk-siswa-indonesia",
@@ -139,26 +261,69 @@
       "Abroad",
       "University",
       "Planning"
-    ]
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "research",
+      "contextLabel": "University and scholarship research"
+    }
   },
   {
     "id": "devsecops-dashboard",
     "title": "DevSecOps Dashboard",
-    "description": "Self-hosted DevSecOps homelab dashboard for monitoring Linux servers, Docker containers, HTTP endpoints, SSL certificates, metrics, alerts, and audit logs with Next.js, Prisma, PostgreSQL, Docker Compose, and a Go agent.",
+    "description": "<h2>Overview</h2><p>A self-hosted operations dashboard for a homelab: host metrics, Docker workloads, endpoint health, and certificate status are brought into one place so infrastructure problems are visible without jumping between separate tools.</p><h2>Monitoring the homelab</h2><p>A lightweight Go agent reports Linux host metrics to a Next.js application. The dashboard records CPU, memory, storage, load, and network measurements, while separate checks monitor HTTP(S) endpoints and TLS certificate expiry. Endpoint checks use guarded URL resolution, block cloud metadata addresses, and require an explicit setting before probing private network addresses.</p><ul><li>View host health and recent resource metrics from enrolled agents.</li><li>Inspect Docker container state, configuration details, and recent logs; when Docker runs inside a systemd-nspawn machine, the integration reaches Docker there rather than treating nspawn units as containers.</li><li>Track HTTP(S) availability and certificate expiry, with alert rules for degraded services and host metrics.</li></ul><h2>Authentication and operational controls</h2><p>Credentials sign-in verifies stored password hashes with Argon2id. The application ranks VIEWER, MAINTAINER, and ADMIN roles and provides guards for authenticated access, minimum-role access, and admin-only actions. Operational actions can be recorded with a reason in the audit trail; protected containers are presented as read-only in the interface.</p><h2>Technical highlights</h2><p>The application uses Next.js 16 and Prisma with PostgreSQL. The Go agent sends metrics on a 30-second cadence. Docker integration provides container inventory and inspection, while endpoint and TLS checks make external service health visible alongside host status.</p><h2>Contribution and current status</h2><p>This is a personal homelab project focused on operational visibility and practical self-hosting. The repository documents installation and configuration for Linux and Docker. No uptime, customer, or production-scale claims are made here.</p>",
+    "descriptionFormat": "html",
+    "summary": "A self-hosted dashboard for Linux host metrics, Docker container visibility, HTTP/TLS checks, and operational alerts—built with a Go agent and a Next.js, Prisma, and PostgreSQL stack.",
     "imageUrl": "/assets/uploads/37ff6d0c-fbe7-49e1-8761-beff99f2438f-overview.png",
     "projectUrl": "https://github.com/Claritys11/DevSecOps-Dashboard",
     "category": "Security Tooling",
     "tags": [
-      "DevSecOps",
-      "Dashboard",
-      "Monitoring",
-      "Homelab"
-    ]
+      "Next.js 16",
+      "Argon2id",
+      "Prisma",
+      "PostgreSQL",
+      "Go",
+      "Docker",
+      "Monitoring"
+    ],
+    "projectType": "internal",
+    "technologies": [
+      "Next.js 16",
+      "Auth.js Credentials",
+      "Argon2id",
+      "Prisma",
+      "PostgreSQL",
+      "Go",
+      "Docker"
+    ],
+    "deliverables": [
+      "Linux host metrics dashboard fed by a Go agent",
+      "Docker container inventory, inspection, and recent log visibility",
+      "HTTP(S) endpoint and TLS certificate monitoring",
+      "Threshold-based alerts and reasoned operational audit records"
+    ],
+    "links": [
+      {
+        "label": "Source repository",
+        "url": "https://github.com/Claritys11/DevSecOps-Dashboard"
+      }
+    ],
+    "internal": {
+      "context": "personal",
+      "contextLabel": "Personal homelab project",
+      "objective": "Bring host, container, endpoint, and certificate health into a single self-hosted operational view.",
+      "contributions": [
+        "Implemented host metric ingestion and dashboard views using a Go agent and a Next.js application.",
+        "Added Docker container inventory, inspection, and recent log visibility, including Docker workloads running inside systemd-nspawn machines.",
+        "Built guarded HTTP(S) and TLS checks with configurable private-network monitoring.",
+        "Added threshold-based alerts and audit records for operational actions."
+      ]
+    }
   },
   {
     "id": "challenge-ctf-forensic-quasso-tv",
     "title": "Challenge CTF Forensic (QuaSSo TV)",
-    "description": "Created and structured forensics challenges for CTF events, showcasing expertise in digital analysis, investigation techniques, and problem-solving.",
+    "description": "A creator-authored forensic steganography challenge built around two supplied binary artifacts, meowie.bin and sukidayoo.bin. The public repository gives players clues that hidden data is split across the files and that the flag has three parts; it also links to a PDF write-up. No event, client, commission, or solve-record claim is made from the repository alone.",
     "imageUrl": "/assets/uploads/c54f50d3-083d-4bf5-9f78-44a92abfe6d5-quasso-tv.jpg",
     "projectUrl": "https://github.com/Claritys11/Chall-QuaSSo-TV-by-Elaang",
     "category": "Capture The Flag (CTF)",
@@ -167,19 +332,61 @@
       "Stegano",
       "Homemade",
       "Easy"
-    ]
+    ],
+    "projectType": "internal"
   },
   {
     "id": "personal-portfolio-website-development",
     "title": "Personal Portfolio Website Development",
-    "description": "Created a personal portfolio website to highlight projects, achievements, and technical skills, reflecting both creativity and development expertise.",
-    "imageUrl": "/assets/uploads/c136083a-8cef-4fad-be79-17bcef3ef302.png",
+    "description": "<h2>Overview</h2><p>This record describes the current Claritys portfolio system, not an earlier generic portfolio page. The public site lives in Claritys11/RevPortfolioClaritys and is built as a static website at https://claritys.web.id/. Local content files for writeups, projects, achievements, and profile information are rendered into static pages during the build.</p><h2>Current system</h2><p>The portfolio uses Next.js 16 with the App Router, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, GSAP, Lenis, Shiki, Vitest, and Playwright. It presents technical projects as context-aware case studies, including internal and external project classifications, sanitized rich-text descriptions, plain-text summaries for cards and search metadata, and CreativeWork structured data.</p><h2>Editor workflow</h2><p>The companion RevPortfolioClaritysEditor repository is a local-only content editor and Git tool for this portfolio repository. Saving there writes to the local source files; it does not by itself commit, push, merge, or deploy.</p><h2>Release boundary</h2><p>This case study describes the repository's documented architecture and current implementation. Production visits serve the latest committed and built static output from main.</p>",
+    "descriptionFormat": "html",
+    "summary": "The current Claritys portfolio and local Editor: a static Next.js site with file-based case studies, achievements, writeups, and typed project details.",
+    "imageUrl": "/assets/uploads/personal-portfolio-home-2026-12-07.png",
     "projectUrl": "https://github.com/Claritys11/RevPortfolioClaritys",
     "category": "Coding Project",
     "tags": [
-      "Next.js",
-      "Tailwind CSS",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Static Export",
       "Web Development"
-    ]
+    ],
+    "status": "ongoing",
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "GSAP",
+      "Lenis",
+      "Vitest",
+      "Playwright"
+    ],
+    "deliverables": [
+      "Static portfolio site for writeups, projects, achievements, and profile content",
+      "Typed internal/external project case-study pages with projectType badges in cards",
+      "Sanitized rich-text descriptions and derived plain-text summaries",
+      "Local companion Editor for reviewing and writing portfolio source files"
+    ],
+    "links": [
+      {
+        "label": "Portfolio source repository",
+        "url": "https://github.com/Claritys11/RevPortfolioClaritys"
+      },
+      {
+        "label": "Companion editor repository",
+        "url": "https://github.com/Claritys11/RevPortfolioClaritysEditor"
+      },
+      {
+        "label": "Live portfolio website",
+        "url": "https://claritys.web.id/"
+      }
+    ],
+    "projectType": "internal",
+    "internal": {
+      "context": "personal",
+      "contextLabel": "Personal project"
+    }
   }
 ]

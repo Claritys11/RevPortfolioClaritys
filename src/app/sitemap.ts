@@ -28,17 +28,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
   // Sitemap images must be first-party and reachable; external hotlinks (e.g. GIF hosts)
   // can cause a "temporary processing error" in Search Console.
+  const baseOrigin = new URL(base).origin;
   const abs = (u: string | null) => {
     if (!u || u.startsWith("data:")) return null;
-    if (u.startsWith("http")) return u.startsWith(base) ? u : null;
-    return `${base}${u.startsWith("/") ? u : `/${u}`}`;
+    if (/^https?:\/\//i.test(u)) {
+      try {
+        const parsed = new URL(u);
+        return parsed.origin === baseOrigin ? parsed.toString() : null;
+      } catch {
+        return null;
+      }
+    }
+    if (!u.startsWith("/")) return null;
+    return `${base}${u}`;
   };
   const images = (list: (string | null)[]) => list.map(abs).filter((u): u is string => !!u);
+  const projectImages = (project: Awaited<ReturnType<typeof listProjects>>[number]) =>
+    images([project.imageUrl, ...(project.gallery ?? []).map((image) => image.src)]);
 
   return [
     { url: route("/"), lastModified: mod(latest), changeFrequency: "weekly", priority: 1 },
     { url: route("/writeups"), lastModified: mod(latest), changeFrequency: "weekly", priority: 0.9 },
-    { url: route("/projects"), lastModified: mod(latest), changeFrequency: "monthly", priority: 0.7, images: images(projects.map((p) => p.imageUrl)) },
+    { url: route("/projects"), lastModified: mod(latest), changeFrequency: "monthly", priority: 0.7, images: images(projects.flatMap((project) => [project.imageUrl, ...(project.gallery ?? []).map((image) => image.src)])) },
     { url: route("/links"), lastModified: mod(latest), changeFrequency: "monthly", priority: 0.5 },
     { url: route("/achievements"), lastModified: mod(achievements.map((a) => a.date).sort().at(-1) ?? latest), changeFrequency: "monthly", priority: 0.6, images: images(achievements.map((a) => a.imageUrl)).slice(0, 50) },
     { url: route("/about"), lastModified: mod(latest), changeFrequency: "monthly", priority: 0.8 },
@@ -47,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: mod(latest),
       changeFrequency: "monthly" as const,
       priority: 0.6,
-      images: images([project.imageUrl]),
+      images: projectImages(project),
     })),
     ...writeups.map((w) => ({
       url: route(w.href),

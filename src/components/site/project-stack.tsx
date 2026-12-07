@@ -5,13 +5,24 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Media } from "@/components/site/media";
 import { SectionLabel } from "@/components/site/section-label";
-import type { ProjectItem } from "@/lib/types";
+import { ProjectTypeBadge } from "@/components/site/project-type-badge";
+import type { ProjectType } from "@/lib/types";
+type ProjectStackItem = {
+  id: string;
+  title: string;
+  category: string;
+  tags: string[];
+  imageUrl: string | null;
+  projectUrl: string | null;
+  projectType?: ProjectType;
+  summary?: string | null;
+};
 
 const SHOWN = 6;
 /** Each card sticks a little lower than the last, so the stack shows its edges. */
 const STEP = 14;
 
-export function ProjectStack({ projects }: { projects: ProjectItem[] }) {
+export function ProjectStack({ projects }: { projects: ProjectStackItem[] }) {
   const ref = useRef<HTMLElement>(null);
   const shown = projects.slice(0, SHOWN);
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -46,14 +57,17 @@ export function ProjectStack({ projects }: { projects: ProjectItem[] }) {
             <li key={p.id} className="stack-card md:sticky" style={{ top: 96 + i * STEP }}>
               <article className="stack-inner relative grid origin-top gap-8 overflow-hidden rounded-2xl border border-border bg-card p-6 md:min-h-[min(70svh,560px)] md:grid-cols-12 md:p-10">
                 <div className="flex flex-col md:col-span-5">
-                  <div className="meta flex justify-between">
+                  <div className="meta flex flex-wrap items-center justify-between gap-2">
                     <span>
                       <span className="text-foreground">{pad(i + 1)}</span> / {pad(shown.length)}
                     </span>
-                    <span>{p.category}</span>
+                    <span className="flex flex-wrap items-center gap-2">
+                      <ProjectTypeBadge type={p.projectType} />
+                      <span>{p.category}</span>
+                    </span>
                   </div>
                   <h3 className="mt-8 font-display text-3xl leading-[0.95] font-bold tracking-tight text-balance md:mt-auto md:text-5xl">{p.title}</h3>
-                  <p className="mt-5 max-w-md text-muted-foreground">{p.description}</p>
+                  {p.summary?.trim() && <p className="mt-5 max-w-md text-muted-foreground">{p.summary.trim()}</p>}
                   {p.tags.length > 0 && (
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {p.tags.slice(0, 4).map((t) => (

@@ -77,6 +77,24 @@ test("writeup titles wrap only between words and the mobile menu trigger stays i
   }
 });
 
+test("project titles wrap only between words", async ({ page }, info) => {
+  test.skip(info.project.name === "reduced-motion", "SplitText word wrappers are disabled when motion is reduced");
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
+  await page.goto(sitePath("projects/personal-portfolio-website-development"));
+  await page.evaluate(() => document.fonts.ready);
+
+  const title = page.locator("main h1");
+  const words = title.locator('[style*="white-space: nowrap"]');
+  await expect.poll(() => words.count()).toBe(4);
+  expect(await words.evaluateAll((nodes) => nodes.map((node) => node.textContent?.trim()))).toEqual([
+    "Personal",
+    "Portfolio",
+    "Website",
+    "Development",
+  ]);
+});
+
 test("split headings preserve descenders and project actions have horizontal spacing", async ({ page }, info) => {
   test.skip(info.project.name === "reduced-motion", "SplitText masks are disabled when motion is reduced");
   const mobile = info.project.name === "mobile";
@@ -292,6 +310,93 @@ test("project cards link to generated individual project pages", async ({ page }
   await expect(page.getByRole("link", { name: /all projects/i })).toBeVisible();
 });
 
+test("formerly legacy project detail keeps its route and renders its internal context", async ({ page }) => {
+  const legacyId = "cachyos-niri-daily-driver-linux-desktop";
+  await page.goto(sitePath(`projects/${legacyId}`));
+
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("CachyOS + niri");
+  await expect(page.getByRole("link", { name: /all projects/i })).toHaveAttribute("href", new RegExp(`^${BASE_PATH}/projects/?$`));
+  await expect(page.locator(".project-detail-type")).toContainText("Internal project");
+  await expect(page.locator(".project-metadata")).toContainText("Personal Linux desktop");
+  await expect(page.locator(".project-prose img, .project-prose script")).toHaveCount(0);
+  expect(await page.locator("main").innerHTML()).not.toContain("descriptionFormat");
+});
+
+test("typed project details render the intended internal and external context", async ({ page }) => {
+  await page.goto(sitePath("projects/devsecops-dashboard"));
+  await expect(page.locator(".project-detail-type")).toContainText("Internal project");
+  await expect(page.locator(".project-metadata")).toContainText("Personal homelab project");
+  await expect(page.locator(".project-prose")).toContainText("Linux host metrics");
+  await expect(page.locator(".project-metadata")).not.toContainText("Client");
+
+  await page.goto(sitePath("projects/e-pilketos-school-council-e-voting"));
+  await expect(page.locator(".project-detail-type")).toContainText("Internal project");
+  await expect(page.locator(".project-metadata")).toContainText("School council election");
+  await expect(page.locator(".project-metadata")).toContainText("SMK Telkom Malang");
+  await expect(page.locator(".project-prose")).toContainText("one-time tokens");
+
+  await page.goto(sitePath("projects/das-badung-interactive-flood-story-idn-times"));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("DAS Badung — Interactive Flood Story");
+  await expect(page.locator(".project-detail-type")).toContainText("External project");
+  await expect(page.locator(".project-metadata")).toContainText("IDN Times");
+  await expect(page.locator(".project-metadata")).toContainText("Desain Support");
+  await expect(page.locator(".project-metadata")).toContainText("External Commission");
+  await expect(page.locator(".project-prose")).toContainText("The publication credits Elang Dimas Syadewa");
+  await expect(page.locator(".project-detail-section").filter({ has: page.getByRole("heading", { name: "Credits" }) })).toContainText("Elang Dimas Syadewa");
+  await expect(page.locator('a[href="https://page.idntimes.com/insidenesia/ekologis-denpasar"]')).toBeVisible();
+  await expect(page.getByRole("link", { name: /source repository/i })).toHaveAttribute("href", "https://github.com/Claritys11/das-badung-interaktif");
+  await expect(page.locator(".project-metadata")).toContainText("Project fee");
+  await expect(page.locator(".project-metadata")).toContainText(/Rp\s*1\.000\.000/);
+
+  await page.goto(sitePath("projects/personal-portfolio-website-development"));
+  const portfolioCover = page.getByRole("img", { name: "Personal Portfolio Website Development project cover" });
+  await expect(portfolioCover).toHaveAttribute("src", `${BASE_PATH}/assets/uploads/personal-portfolio-home-2026-12-07.png`);
+  await expect.poll(() => portfolioCover.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+});
+
+test("project list uses plain summaries and displays explicit type badges in source order", async ({ page }) => {
+  await page.goto(sitePath("projects"));
+  const cards = page.locator("main article");
+  await expect(cards).toHaveCount(12);
+  await expect(cards.first().locator("h2")).toHaveText("DAS Badung — Interactive Flood Story");
+  await expect(page.getByRole("link", { name: /project details/i }).first()).toBeVisible();
+  await expect(cards.locator(".project-type-badge")).toHaveText([
+    "External project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+  ]);
+  await expect(cards.nth(0)).toContainText("Interactive Journalism");
+  await expect(cards.nth(1)).toContainText("Linux Setup");
+  expect(await page.locator("main").innerHTML()).not.toMatch(/<script>alert|onerror=|javascript:/i);
+});
+
+test("homepage project stack displays type badges without hiding categories", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
+  await page.goto(sitePath());
+  const cards = page.locator(".stack-card .stack-inner");
+  await expect(cards).toHaveCount(6);
+  await expect(cards.locator(".project-type-badge")).toHaveText([
+    "External project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+    "Internal project",
+  ]);
+  await expect(cards.nth(0)).toContainText("Interactive Journalism");
+  await expect(cards.nth(1)).toContainText("Linux Setup");
+});
+
 test("home preloads project screenshots before they enter the viewport", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
@@ -367,7 +472,8 @@ test("writeup body images and attachments keep their project-site base path afte
   await page.goto(sitePath());
   await clickPrimaryNav(page, info.project.name === "mobile", "Writeups");
   await page.locator(`main ol a[href^="${BASE_PATH}/writeups/pwn-abbys"]`).click();
-  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`${BASE_PATH}/writeups/pwn-abbys/?$`));
+  await expect(page.locator("main h1")).toContainText(/Abbys/i);
 
   const articleImages = page.locator("article.writeup-prose img");
   const count = await articleImages.count();

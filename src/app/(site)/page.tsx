@@ -16,6 +16,7 @@ import { getProfile } from "@/lib/data/profile";
 import { listProjects } from "@/lib/data/projects";
 import { getCategoryStats, listWriteups } from "@/lib/data/writeups";
 import { pageOpenGraph, dynamicKeywords, truncate } from "@/lib/seo";
+import { homeProjectStackItems } from "@/lib/project-content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [p, writeups, stats, projects] = await Promise.all([getProfile(), listWriteups(), getCategoryStats(), listProjects()]);
@@ -34,6 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const [profile, writeups, stats, projects, achievements] = await Promise.all([getProfile(), listWriteups(), getCategoryStats(), listProjects(), listAchievements()]);
+  const homeProjects = await homeProjectStackItems(projects);
   const school = profile.education.at(-1)?.school ?? "SMK Telkom Malang";
   const intro = profile.aboutText
     .split(/(?<=\.)\s+/)
@@ -58,7 +60,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {projects.length > 0 && <ProjectStack projects={projects} />}
+      {projects.length > 0 && <ProjectStack projects={homeProjects} />}
 
       <section className="mx-auto max-w-[1600px] px-4 py-24 md:px-8 md:py-36">
         <div className="mb-16 flex items-end justify-between">

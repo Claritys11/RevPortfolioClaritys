@@ -1,7 +1,61 @@
 export type Attachment = { url: string; name: string; contentType: string };
 export type WriteupSummary = { id: string; href: string; slug: string | null; title: string; competition: string; category: string; difficulty: string | null; date: string | null; updated: string; summary: string; tags: string[]; cover: string | null };
 export type WriteupDetail = WriteupSummary & { content: string; flag: string | null; attachments: Attachment[] };
-export type ProjectItem = { id: string; title: string; description: string; imageUrl: string | null; projectUrl: string | null; category: string; tags: string[] };
+export type ProjectType = "external" | "internal";
+export type ProjectStatus = "completed" | "ongoing" | "archived" | "planned";
+export type ProjectLink = { label: string; url: string };
+export type ProjectTimeline = { start?: string | null; end?: string | null };
+export type ProjectContributor = { name: string; role?: string | null };
+export type ProjectFee = { amount: number; currency: string; publiclyVisible: boolean };
+export type ProjectInternalContext =
+  | "school"
+  | "competition"
+  | "organization"
+  | "team"
+  | "personal"
+  | "research"
+  | "experiment"
+  | "open-source"
+  | "other";
+export type ProjectExternal = {
+  client?: string | null;
+  engagementType?: string | null;
+  scope?: string[];
+  fee?: ProjectFee | null;
+};
+export type ProjectInternal = {
+  context?: ProjectInternalContext;
+  contextLabel?: string | null;
+  organization?: string | null;
+  team?: string[];
+  objective?: string | null;
+  motivation?: string | null;
+  contributions?: string[];
+  achievements?: string[];
+};
+export type ProjectItem = {
+  id: string;
+  title: string;
+  description: string;
+  descriptionFormat?: "html";
+  summary?: string | null;
+  imageUrl: string | null;
+  projectUrl: string | null;
+  category: string;
+  tags: string[];
+  projectType?: ProjectType;
+  status?: ProjectStatus | null;
+  role?: string | null;
+  timeline?: ProjectTimeline | null;
+  technologies?: string[];
+  deliverables?: string[];
+  outcome?: string | null;
+  links?: ProjectLink[];
+  credits?: ProjectContributor[];
+  external?: ProjectExternal;
+  internal?: ProjectInternal;
+  gallery?: { src: string; alt: string }[];
+};
 export type AchievementItem = { id: string; title: string; issuer: string | null; platform: string | null; description: string; imageUrl: string | null; date: string | null; year: number | null; proofScore: number | null; weight: number; documentUrl: string | null };
 export type Skill = { name: string; level: number };
 export type JourneyItem = { role: string; company: string; period: string; desc: string };

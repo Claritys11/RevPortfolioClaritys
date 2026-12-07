@@ -9,6 +9,8 @@ import { breadcrumbJsonLd, dynamicKeywords, jsonLdScript, pageOpenGraph, truncat
 import { getProfile, listWriteups } from "@/lib/content";
 import { ids } from "@/lib/seo-graph";
 import { siteUrl } from "@/lib/site";
+import { projectCardText } from "@/lib/project-content";
+import { ProjectTypeBadge } from "@/components/site/project-type-badge";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [projects, profile, writeups] = await Promise.all([listProjects(), getProfile(), listWriteups()]);
@@ -23,6 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ProjectsPage() {
   const projects = await listProjects();
+  const cards = await Promise.all(projects.map(async (project) => ({ project, summary: await projectCardText(project) })));
   const base = siteUrl();
   const abs = (u: string | null) => (u ? (u.startsWith("http") || u.startsWith("data:") ? u : `${base}${u}`) : undefined);
   const jsonLd = {
@@ -42,7 +45,7 @@ export default async function ProjectsPage() {
             item: {
               "@type": "CreativeWork",
               name: p.title,
-              description: p.description,
+              description: cards[i].summary,
               url: `${base}/projects/${encodeURIComponent(p.id)}`,
               sameAs: p.projectUrl ?? undefined,
               image: abs(p.imageUrl)?.startsWith("data:") ? undefined : abs(p.imageUrl),
@@ -65,14 +68,17 @@ export default async function ProjectsPage() {
       <SectionLabel index={3} name="projects" />
       <SplitHeading as="h1" text="Projects" deferUntilIdle className="mt-4 mb-20 font-display text-[18vw] leading-[0.8] font-black tracking-[-0.05em] md:text-[12vw]" />
       <Reveal stagger className="grid gap-x-8 gap-y-20 md:grid-cols-2">
-        {projects.map((p, i) => (
+        {cards.map(({ project: p, summary }, i) => (
           <article key={p.id} className={i % 2 ? "md:mt-32" : ""}>
             <Media src={p.imageUrl} alt={p.title} eager={i === 0} className="aspect-[4/3] w-full" />
-            <div className="mt-5 flex items-baseline justify-between gap-6">
+            <div className="mt-5 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
               <h2 className="font-display text-3xl font-semibold tracking-tight"><Link href={`/projects/${encodeURIComponent(p.id)}`} className="hover:text-primary">{p.title}</Link></h2>
-              <span className="meta shrink-0">{p.category}</span>
+              <span className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                <ProjectTypeBadge type={p.projectType} />
+                <span className="meta">{p.category}</span>
+              </span>
             </div>
-            <p className="mt-3 text-muted-foreground">{p.description}</p>
+            {summary && <p className="mt-3 text-muted-foreground">{summary}</p>}
             {p.tags.length > 0 && <p className="meta mt-4">{p.tags.join(" · ")}</p>}
             <div data-project-actions className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href={`/projects/${encodeURIComponent(p.id)}`} className="meta inline-flex whitespace-nowrap border-b border-primary pb-1 text-foreground">

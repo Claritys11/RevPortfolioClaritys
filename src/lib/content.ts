@@ -35,14 +35,76 @@ const articleMetadataSchema = z.object({
   source: z.string().url().optional(),
 });
 
-const projectSchema = z.object({
-  id: z.string().min(1),
-  title: z.string().min(1),
+const boundedText = (max: number) => z.string().trim().min(1).max(max);
+const boundedList = (maxItems: number, maxLength: number) => z.array(boundedText(maxLength)).max(maxItems);
+const absoluteHttpUrl = z.string().url().refine((value) => /^https?:\/\//i.test(value), "Must be an absolute HTTP(S) URL");
+const supportedCurrencyCodes = new Set(Intl.supportedValuesOf("currency"));
+const projectCurrency = z.string().trim().toUpperCase().refine((value) => supportedCurrencyCodes.has(value), "Use a supported ISO 4217 currency code");
+const projectMediaUrl = z.string().trim().max(1000).refine((value) => /^(?:\/(?!\/)|https?:\/\/)/i.test(value), "Must be a root-relative or HTTP(S) image URL");
+const projectImageAlt = z.string().trim().min(1, "Image alt text is required").max(300);
+
+const projectFeeSchema = z.object({
+  amount: z.number().finite().positive().max(1_000_000_000_000),
+  currency: projectCurrency,
+  publiclyVisible: z.literal(true),
+});
+const persistedProjectFeeSchema = z.preprocess((value) => {
+  const parsed = projectFeeSchema.safeParse(value);
+  return parsed.success ? parsed.data : null;
+}, projectFeeSchema.nullable());
+
+const projectExternalSchema = z.object({
+  client: boundedText(160).nullable().optional(),
+  engagementType: boundedText(120).nullable().optional(),
+  scope: boundedList(24, 300).optional(),
+  fee: persistedProjectFeeSchema.optional(),
+});
+
+const projectInternalSchema = z.object({
+  context: z.enum(["school", "competition", "organization", "team", "personal", "research", "experiment", "open-source", "other"]).optional(),
+  contextLabel: boundedText(200).nullable().optional(),
+  organization: boundedText(200).nullable().optional(),
+  team: boundedList(24, 120).optional(),
+  objective: boundedText(600).nullable().optional(),
+  motivation: boundedText(600).nullable().optional(),
+  contributions: boundedList(24, 300).optional(),
+  achievements: boundedList(24, 300).optional(),
+});
+
+export const projectSchema = z.object({
+  id: boundedText(160),
+  title: boundedText(300),
   description: z.string().default(""),
+  descriptionFormat: z.literal("html").optional(),
+  summary: z.string().trim().max(400).nullable().optional(),
   imageUrl: z.string().nullable().default(null),
-  projectUrl: z.string().url().nullable().default(null),
+  projectUrl: absoluteHttpUrl.nullable().default(null),
   category: z.string().default("Project"),
-  tags: z.array(z.string()).default([]),
+  tags: z.array(z.string()).max(30).default([]),
+  projectType: z.enum(["external", "internal"]).optional(),
+  status: z.enum(["completed", "ongoing", "archived", "planned"]).nullable().optional(),
+  role: boundedText(200).nullable().optional(),
+  timeline: z.object({
+    start: boundedText(80).nullable().optional(),
+    end: boundedText(80).nullable().optional(),
+  }).nullable().optional(),
+  technologies: boundedList(30, 120).optional(),
+  deliverables: boundedList(24, 300).optional(),
+  outcome: boundedText(800).nullable().optional(),
+  links: z.array(z.object({
+    label: boundedText(120),
+    url: absoluteHttpUrl,
+  })).max(20).optional(),
+  credits: z.array(z.object({
+    name: boundedText(160),
+    role: boundedText(160).nullable().optional(),
+  })).max(24).optional(),
+  external: projectExternalSchema.optional(),
+  internal: projectInternalSchema.optional(),
+  gallery: z.array(z.object({
+    src: projectMediaUrl,
+    alt: projectImageAlt,
+  })).max(24).optional(),
 });
 
 const achievementSchema = z.object({
