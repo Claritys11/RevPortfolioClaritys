@@ -77,15 +77,26 @@ export function ProjectStack({ projects }: { projects: ProjectStackItem[] }) {
                       ))}
                     </ul>
                   )}
-                  <Link
-                    href={p.projectUrl ?? "/projects"}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noreferrer" : undefined}
-                    className="group mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
-                  >
-                    {external ? "Visit project" : "View project"}
-                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/projects/${encodeURIComponent(p.id)}`}
+                      className="group inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+                    >
+                      View details
+                      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                    {external && p.projectUrl && (
+                      <Link
+                        href={p.projectUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex w-fit items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                      >
+                        Visit project
+                        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
                 <div className="group relative overflow-hidden rounded-xl bg-muted md:col-span-7">
                   <Media src={p.imageUrl} alt={`${p.title} screenshot`} label={p.category} className="aspect-[16/10] w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] md:absolute md:inset-0 md:aspect-auto md:h-full" />

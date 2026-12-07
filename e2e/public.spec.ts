@@ -395,6 +395,23 @@ test("homepage project stack displays type badges without hiding categories", as
   ]);
   await expect(cards.nth(0)).toContainText("Interactive Journalism");
   await expect(cards.nth(1)).toContainText("Linux Setup");
+
+  const detailLinks = cards.locator('a[href^="/projects/"]');
+  await expect(detailLinks).toHaveCount(6);
+  for (let index = 0; index < await detailLinks.count(); index += 1) {
+    const link = detailLinks.nth(index);
+    await expect(link).toContainText("View details");
+    await expect(link).toHaveAttribute("href", new RegExp(`^${BASE_PATH}/projects/[a-z0-9-]+/?$`));
+  }
+  await cards.nth(0).getByRole("link", { name: /view details/i }).click();
+  await expect(page).toHaveURL(new RegExp(`${BASE_PATH}/projects/das-badung-interactive-flood-story-idn-times/?$`));
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("DAS Badung");
+
+  await page.goto(sitePath());
+  const firstCard = page.locator(".stack-card .stack-inner").first();
+  const visitLink = firstCard.getByRole("link", { name: /visit project/i });
+  await expect(visitLink).toHaveAttribute("href", "https://page.idntimes.com/insidenesia/ekologis-denpasar");
+  await expect(visitLink).toHaveAttribute("target", "_blank");
 });
 
 test("home preloads project screenshots before they enter the viewport", async ({ page }) => {
