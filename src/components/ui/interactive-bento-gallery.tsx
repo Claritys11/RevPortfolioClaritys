@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useDragControls } from "framer-motion";
 import { X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -81,7 +81,7 @@ const MediaItem = ({ item, className, onClick, defer = true }: { item: MediaItem
     );
   }
 
-  return <DeferredImage src={withBasePath(item.url) ?? item.url} alt={item.title} className={cn(className, "cursor-pointer object-cover")} onClick={onClick} eager={!defer} draggable={false} />;
+  return <DeferredImage src={withBasePath(item.url) ?? item.url} alt={item.title} className={cn("cursor-pointer object-cover", className)} onClick={onClick} eager={!defer} draggable={false} />;
 };
 
 // GalleryModal displays the selected item full-size with a draggable thumbnail dock
@@ -93,6 +93,7 @@ interface GalleryModalProps {
 }
 
 export const GalleryModal = ({ selectedItem, onClose, setSelectedItem, mediaItems }: GalleryModalProps) => {
+  const dockDrag = useDragControls();
   const [dockPosition, setDockPosition] = useState({ x: 0, y: 0 });
 
   // Escape closes; page scroll pauses while the modal is open.
@@ -132,20 +133,20 @@ export const GalleryModal = ({ selectedItem, onClose, setSelectedItem, mediaItem
         onClick={onClose}
       >
         <div className="flex h-full flex-col">
-          <div className="flex flex-1 items-center justify-center p-3 pb-28 md:p-8 md:pb-32">
+          <div className="flex min-h-0 flex-1 items-center justify-center px-3 pt-14 pb-24 md:px-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedItem.id}
-                className="relative max-h-[78vh] w-full max-w-[95%] overflow-hidden rounded-md border border-border bg-card shadow-2xl sm:max-w-[85%] md:max-w-4xl"
+                className="relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-md border border-border bg-card shadow-2xl"
                 initial={{ y: 20, scale: 0.97, opacity: 0 }}
                 animate={{ y: 0, scale: 1, opacity: 1, transition: { type: "spring", stiffness: 500, damping: 30, mass: 0.5 } }}
                 exit={{ y: 20, scale: 0.97, opacity: 0, transition: { duration: 0.15 } }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <MediaItem item={selectedItem} className="max-h-[78vh] w-full object-contain" defer={false} />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 md:p-5">
-                  <h3 className="font-display text-base font-semibold text-white sm:text-lg md:text-xl">{selectedItem.title}</h3>
-                  {selectedItem.desc && <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-white/70 uppercase">{selectedItem.desc}</p>}
+                <MediaItem item={selectedItem} className="min-h-0 w-full flex-auto object-contain" defer={false} />
+                <div className="max-h-[min(32dvh,45%)] shrink-0 overflow-y-auto border-t border-border p-3 [overflow-wrap:anywhere] md:p-4">
+                  <h3 className="font-display text-base leading-snug font-semibold text-foreground sm:text-lg md:text-xl">{selectedItem.title}</h3>
+                  {selectedItem.desc && <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">{selectedItem.desc}</p>}
                   {selectedItem.link && (
                     <a
                       href={withBasePath(selectedItem.link) ?? selectedItem.link}
@@ -167,7 +168,7 @@ export const GalleryModal = ({ selectedItem, onClose, setSelectedItem, mediaItem
         <motion.button
           type="button"
           aria-label="Close preview"
-          className="absolute top-4 right-4 rounded-full border border-border bg-card/80 p-2.5 text-muted-foreground backdrop-blur-sm hover:text-foreground"
+          className="absolute top-2 right-3 rounded-full border border-border bg-card/80 p-3 text-muted-foreground backdrop-blur-sm hover:text-foreground"
           onClick={onClose}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
@@ -179,12 +180,15 @@ export const GalleryModal = ({ selectedItem, onClose, setSelectedItem, mediaItem
       {/* Draggable Dock */}
       <motion.div
         drag
+        dragControls={dockDrag}
+        dragListener={false}
+        onPointerDown={(event) => { if (event.pointerType === "mouse") dockDrag.start(event); }}
         dragMomentum={false}
         dragElastic={0.1}
         initial={false}
         animate={{ x: dockPosition.x, y: dockPosition.y }}
         onDragEnd={(_, info) => setDockPosition((prev) => ({ x: prev.x + info.offset.x, y: prev.y + info.offset.y }))}
-        className="fixed bottom-4 left-1/2 z-[71] max-w-[94vw] -translate-x-1/2 touch-none"
+        className="fixed bottom-4 left-1/2 z-[71] w-max max-w-[94vw] -translate-x-1/2 touch-pan-x"
       >
         <motion.div className="relative cursor-grab overflow-x-auto rounded-xl border border-border bg-card/70 shadow-lg backdrop-blur-xl active:cursor-grabbing">
           <div className="flex items-center -space-x-2 px-3 py-2">

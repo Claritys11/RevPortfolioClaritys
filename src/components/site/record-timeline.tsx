@@ -31,8 +31,8 @@ export function RecordTimeline({ items, onOpen }: Props) {
     return () => observer.disconnect();
   }, [items]);
   const TITLE: Record<Emphasis, string> = {
-    xl: "font-display text-3xl font-bold tracking-tight md:text-4xl",
-    lg: "font-display text-2xl font-semibold tracking-tight md:text-3xl",
+    xl: "font-display text-[clamp(1.5rem,7vw,1.875rem)] leading-tight font-bold tracking-tight lg:text-4xl",
+    lg: "font-display text-[clamp(1.25rem,6vw,1.5rem)] leading-tight font-semibold tracking-tight lg:text-3xl",
     base: "text-lg",
   };
   // Groups keep first-appearance order, so a custom admin order carries through.
@@ -42,12 +42,12 @@ export function RecordTimeline({ items, onOpen }: Props) {
     groups.set(k, [...(groups.get(k) ?? []), a]);
   }
   return (
-    <div ref={ref} className="grid gap-16">
+    <div ref={ref} className="grid grid-cols-1 gap-12 md:gap-16">
       <HoverPreview src={hover} />
       {[...groups.entries()].map(([year, list]) => (
-        <div key={year} className="tl-group grid gap-6 md:grid-cols-12">
-          <h3 className="font-display text-6xl font-black tracking-tight text-muted-foreground/40 md:sticky md:top-24 md:col-span-3 md:self-start md:text-8xl">{year}</h3>
-          <div className="relative pl-6 md:col-span-9 md:pl-10">
+        <div key={year} className="tl-group grid grid-cols-1 gap-3 md:grid-cols-[max-content_minmax(0,1fr)] md:gap-8 lg:gap-12">
+          <h3 className="font-display text-5xl font-black tracking-tight text-muted-foreground/70 md:sticky md:top-24 md:self-start md:text-[clamp(3.5rem,7.5vw,6rem)] md:leading-none">{year}</h3>
+          <div className="relative pl-5 sm:pl-8 lg:pl-10">
             <span aria-hidden className="absolute inset-y-0 left-0 w-px bg-border">
               <span className="tl-fill absolute inset-0 origin-top bg-primary" />
             </span>
@@ -57,13 +57,13 @@ export function RecordTimeline({ items, onOpen }: Props) {
                 return (
                   <li
                     key={a.id}
-                    className="tl-item group/tl relative grid gap-1 border-b border-border py-5 md:grid-cols-[1fr_auto] md:gap-8"
+                    className="tl-item group/tl relative grid grid-cols-1 gap-3 border-b border-border py-5 [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-8"
                     onPointerEnter={() => setHover(a.imageUrl)}
                     onPointerLeave={() => setHover(null)}
                   >
                     <span
                       aria-hidden
-                      className="absolute top-7 -left-6 size-2 -translate-x-1/2 rounded-full border border-border bg-background transition-colors duration-500 group-[.is-on]/tl:border-primary group-[.is-on]/tl:bg-primary md:-left-10"
+                      className="absolute top-7 -left-5 size-2 -translate-x-1/2 rounded-full border border-border bg-background transition-colors duration-500 group-[.is-on]/tl:border-primary group-[.is-on]/tl:bg-primary sm:-left-8 lg:-left-10"
                     />
                     <div>
                       {onOpen && a.imageUrl ? (
@@ -81,9 +81,15 @@ export function RecordTimeline({ items, onOpen }: Props) {
                       ) : (
                         title
                       )}
-                      <p className="meta mt-1">{a.issuer ?? a.platform ?? "Independent"}</p>
+                      <p className="meta mt-1">
+                        {a.level && <strong className="mr-3 text-foreground">{a.level}</strong>}
+                        {a.issuer || (!a.level && "Independent")}
+                      </p>
+                      {a.description && (
+                        <p className="mt-3 max-w-prose leading-relaxed whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">{a.description}</p>
+                      )}
                     </div>
-                    <span className="meta md:text-right">{formatDate(a.date)}</span>
+                    <span className="meta lg:text-right">{formatDate(a.date)}</span>
                   </li>
                 );
               })}

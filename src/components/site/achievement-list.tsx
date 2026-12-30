@@ -7,7 +7,7 @@ import { toMediaItems } from "@/lib/bento";
 import type { AchievementItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const isCompetition = (a: AchievementItem) => /ctf|competition|rank|top \d|finalist|medal/i.test(`${a.title} ${a.platform ?? ""}`);
+const isCompetition = (a: AchievementItem) => !!a.level || /ctf|competition|rank|top \d|finalis|medal|juara|lomba|winner|champion/i.test(a.title);
 
 export function AchievementList({ items }: { items: AchievementItem[] }) {
   const [kind, setKind] = useState<"all" | "competitions" | "learning">("all");
@@ -17,7 +17,7 @@ export function AchievementList({ items }: { items: AchievementItem[] }) {
   const media = useMemo(() => toMediaItems(items), [items]);
   return (
     <>
-      <div className="mb-12 flex gap-2" role="group" aria-label="Filter record">
+      <div className="mb-8 flex flex-wrap gap-1.5 sm:mb-12 sm:gap-2" role="group" aria-label="Filter record">
         {(["all", "competitions", "learning"] as const).map((k) => (
           <button
             key={k}
@@ -25,7 +25,7 @@ export function AchievementList({ items }: { items: AchievementItem[] }) {
             aria-pressed={kind === k}
             onClick={() => setKind(k)}
             className={cn(
-              "rounded-full border px-4 py-1.5 font-mono text-xs tracking-wider uppercase",
+              "min-h-10 rounded-full border px-3 py-2 sm:px-4 font-mono text-xs tracking-wider uppercase",
               kind === k ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground",
             )}
           >

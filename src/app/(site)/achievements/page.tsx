@@ -41,9 +41,9 @@ export default async function AchievementsPage() {
             item: {
               "@type": "CreativeWork",
               name: a.title,
-              description: [a.issuer ?? a.platform, a.description].filter(Boolean).join(" — ") || undefined,
+              description: [a.level, a.issuer, a.description].filter(Boolean).join(" — ") || undefined,
               dateCreated: a.date ?? undefined,
-              image: a.imageUrl ? `${base}${a.imageUrl}` : undefined,
+              image: a.imageUrl ? new URL(a.imageUrl, base).href : undefined,
               creator: a.issuer ? { "@type": "Organization", name: a.issuer } : undefined,
               about: { "@id": ids(base).person },
             },

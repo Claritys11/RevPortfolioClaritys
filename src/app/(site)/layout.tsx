@@ -42,6 +42,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const secondaryLinks: FooterLink[] = [
     ...(profile.instagramUrl ? [{ label: "Instagram", href: profile.instagramUrl, external: true }] : []),
     { label: "Writeups", href: "/writeups" },
+    { label: "Blog", href: "/blog" },
     { label: "Projects", href: "/projects" },
   ];
   return (

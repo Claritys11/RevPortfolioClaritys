@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { listAchievements } from "@/lib/data/achievements";
 import { listProjects } from "@/lib/data/projects";
 import { listWriteups } from "@/lib/data/writeups";
-import { getSiteConfig } from "@/lib/content";
+import { listBlogPosts, getSiteConfig } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return base + (site.trailingSlash ? normalized.replace(/\/$/, "") + "/" : normalized.replace(/\/$/, ""));
   };
   const [writeups, projects, achievements] = await Promise.all([listWriteups(), listProjects(), listAchievements()]);
+  const posts = listBlogPosts();
   const latest = writeups.map((w) => w.updated).sort().at(-1);
   const now = new Date().toISOString();
   const mod = (value?: string | null) => {
@@ -48,6 +49,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: route("/"), lastModified: mod(latest), changeFrequency: "weekly", priority: 1 },
+    { url: route("/blog"), lastModified: mod(posts.map((post) => post.updated).sort().at(-1)) },
+    ...posts.map((post) => ({
+      url: route("/blog/" + post.slug), lastModified: mod(post.updated), images: images([post.cover]),
+    })),
     { url: route("/writeups"), lastModified: mod(latest), changeFrequency: "weekly", priority: 0.9 },
     { url: route("/projects"), lastModified: mod(latest), changeFrequency: "monthly", priority: 0.7, images: images(projects.flatMap((project) => [project.imageUrl, ...(project.gallery ?? []).map((image) => image.src)])) },
     { url: route("/links"), lastModified: mod(latest), changeFrequency: "monthly", priority: 0.5 },

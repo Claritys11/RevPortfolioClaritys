@@ -3,8 +3,8 @@
     "id": "playit-plus-ctf-2026-best-defender",
     "title": "PlayIT Plus CTF 2026 - Best Defender",
     "issuer": "Jurusan Teknologi Informasi, Politeknik Negeri Malang",
-    "platform": "-",
-    "description": "-",
+    "level": "National",
+    "description": "Received the Best Defender award in the Play IT! PLUS Capture the Flag competition at Politeknik Negeri Malang.",
     "imageUrl": "https://claritys.web.id/assets/uploads/7682b799-0388-48a6-a30d-48db92fbf101-Sertifikat_Elang_Dimas_Syadewa.png",
     "date": "2026-11-20",
     "proofScore": 7,
@@ -14,352 +14,352 @@
     "id": "organizing-committee-olimawisa-2026",
     "title": "Organizing Committee – Olimawisa 2026",
     "issuer": "SMK Telkom Malang",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Helped run Olimawisa 2026 as a member of the organizing committee at SMK Telkom Malang.",
     "imageUrl": "/assets/uploads/a9e8dc62-e1e5-46a1-a6e6-9053dc763cb9-panitia-olimawisa-2026-preview.png",
     "date": "2026-09-30",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/a9e8dc62-e1e5-46a1-a6e6-9053dc763cb9-panitia-olimawisa-2026-preview.png"
+    "documentUrl": null
   },
   {
     "id": "cybreak-ctf-2026-3rd-place",
     "title": "CYBREAK CTF 2026 – 3rd Place",
     "issuer": "Departemen Teknik Informatika, Institut Teknologi Sepuluh Nopember (ITS)",
-    "platform": null,
-    "description": "",
+    "level": "National",
+    "description": "Our team placed third in the Cybersecurity Breakthrough CTF at Institut Teknologi Sepuluh Nopember.",
     "imageUrl": "/assets/uploads/cfdeb6a2-8dff-48f9-830d-4b1a4f8b33a5-cybreak-ctf-2026-juara-3-preview.png",
     "date": "2026-09-12",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/cfdeb6a2-8dff-48f9-830d-4b1a4f8b33a5-cybreak-ctf-2026-juara-3-preview.png"
+    "documentUrl": null
   },
   {
     "id": "certified-cybersecurity-educator-professional-ccep",
     "title": "Certified Cybersecurity Educator Professional (CCEP)",
     "issuer": "Red Team Leaders",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Passed the Red Team Leaders exam and completed the requirements for the CCEP credential.",
     "imageUrl": "/assets/uploads/336a8f3c-1a29-4c9e-b7f1-ecdb872930c2-ccep-red-team-leaders-preview.png",
     "date": "2026-10-14",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/336a8f3c-1a29-4c9e-b7f1-ecdb872930c2-ccep-red-team-leaders-preview.png"
+    "documentUrl": null
   },
   {
     "id": "meta4sec-ctf-finalist-best-writeup-award",
     "title": "Meta4Sec CTF – Finalist & Best Writeup Award",
     "issuer": "Meta4Sec",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Reached the finals of Meta4Sec 3.0 and received the Best Writeup award.",
     "imageUrl": "/assets/uploads/ade26f15-1e0b-48dd-9ba3-38ff72b0c55e-finaliscertificatemeta4sec-preview.png",
     "date": "2026-08-28",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/ade26f15-1e0b-48dd-9ba3-38ff72b0c55e-finaliscertificatemeta4sec-preview.png"
+    "documentUrl": null
   },
   {
     "id": "hackastra-ctf-qualifiers-2026-top-69-of-455-teams",
     "title": "HackAstra CTF Qualifiers 2026 – Top 69 of 455 Teams",
     "issuer": "Ethical HCK Community",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Competed with KTCG Community in the online qualifying round and placed 69th out of 455 teams.",
     "imageUrl": "/assets/uploads/34903a9e-de0e-4938-9b0a-9ae2e5e05e49-certificate-KTCG-Community-69-1.png",
     "date": "2026-03-31",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/34903a9e-de0e-4938-9b0a-9ae2e5e05e49-certificate-KTCG-Community-69-1.png"
+    "documentUrl": null
   },
   {
     "id": "vishwactf-2026-participant",
     "title": "VishwaCTF 2026 Participant",
     "issuer": "CYBERCELL VIT",
-    "platform": null,
-    "description": "",
+    "level": "International",
+    "description": "Took part in a 48-hour Capture the Flag event hosted by CyberCell VIT.",
     "imageUrl": "/assets/uploads/d265d6f7-ec35-42be-b333-47a29591eefe-_Elang-Dimas-Syadewa__Certificate-1.png",
     "date": "2026-03-05",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/d265d6f7-ec35-42be-b333-47a29591eefe-_Elang-Dimas-Syadewa__Certificate-1.png"
+    "documentUrl": null
   },
   {
     "id": "ielts-try-out-listening-reading-score-6",
     "title": "IELTS Try Out – Listening & Reading (Score: 6)",
     "issuer": "Schoters",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Scored 6 on the Schoters practice test covering IELTS listening and reading.",
     "imageUrl": "/assets/uploads/bdab22dd-4826-4e8b-ae58-8f5d8ba28048-IMG_20260320_085828.jpg",
     "date": "2026-03-08",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/bdab22dd-4826-4e8b-ae58-8f5d8ba28048-IMG_20260320_085828.jpg"
+    "documentUrl": null
   },
   {
     "id": "junior-crypt-ctf-2026-rank-75-international",
     "title": "Junior Crypt CTF 2026 – Rank #75 (International)",
     "issuer": "Team of students from the Department of System Programming and Computer Security of Grodno State University. Yanka Kupala, Grodno, Belarus",
-    "platform": null,
-    "description": "",
+    "level": "International",
+    "description": "Placed 75th with Rassha Fans Club in the Junior Crypt team competition.",
     "imageUrl": "/assets/uploads/c3c76654-4eda-457a-8119-060378725959-Rassha-Fans-Club.png",
     "date": "2026-07-12",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/c3c76654-4eda-457a-8119-060378725959-Rassha-Fans-Club.png"
+    "documentUrl": null
   },
   {
     "id": "sctf-national-level-top-20-achievement",
     "title": "SCTF National Level – Top 20 Achievement",
     "issuer": "DCSC - Darmajaya Cyber Security Club",
-    "platform": null,
-    "description": "",
+    "level": "National",
+    "description": "Our team finished in the top 20 at Steven Capture the Flag, organized by Darmajaya Cyber Security Club.",
     "imageUrl": "/assets/uploads/87789aad-08de-4018-8416-b327d2e0573a-Elang-Dimas-Syadewa-1-1.png",
     "date": "2026-07-03",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/87789aad-08de-4018-8416-b327d2e0573a-Elang-Dimas-Syadewa-1-1.png"
+    "documentUrl": null
   },
   {
     "id": "digital-forensics-rise-the-ranger-2-cyber-competition-2026",
     "title": "Digital Forensics Rise The Ranger 2 Cyber Competition 2026",
     "issuer": "Komando Satuan Siber TNI",
-    "platform": null,
-    "description": "",
+    "level": "National",
+    "description": "Participated in the digital forensics track of Rise The Ranger 2, held for the Indonesian National Armed Forces’ 81st anniversary.",
     "imageUrl": "/assets/uploads/de85abce-d79c-4237-96ec-a5d88b709685-DF-Elang-Dimas-Syadewa-1.png",
     "date": "2026-08-26",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/de85abce-d79c-4237-96ec-a5d88b709685-DF-Elang-Dimas-Syadewa-1.png"
+    "documentUrl": null
   },
   {
     "id": "hackerverse-monthly-ctf-participant",
     "title": "HackerVerse Monthly CTF Participant",
     "issuer": "EC-Council",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Took part in the May HackerVerse challenges on reverse engineering and binary analysis.",
     "imageUrl": "/assets/uploads/b92e4541-730d-45f9-a483-1b9bdad149fc-CTF_May_2026_CertificateOfParticipation_05-2026_Elang-dimas_Syadewa-1.png",
     "date": "2026-05-12",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/b92e4541-730d-45f9-a483-1b9bdad149fc-CTF_May_2026_CertificateOfParticipation_05-2026_Elang-dimas_Syadewa-1.png"
+    "documentUrl": null
   },
   {
     "id": "participate-at-sharing-session-mastering-the-art-of-bug-bounty-hunting",
     "title": "Participate at Sharing Session - Mastering the Art of Bug Bounty Hunting",
     "issuer": "Merdeka Siber",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Attended Agung Lages’ session on bug bounty hunting, hosted by Merdeka Siber.",
     "imageUrl": "/assets/uploads/77b158d2-2b22-494d-a455-1b23b39165ef-222_page-0001.jpg",
     "date": "2026-03-30",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/77b158d2-2b22-494d-a455-1b23b39165ef-222_page-0001.jpg"
+    "documentUrl": null
   },
   {
     "id": "top-25-ctf-fgte-0",
     "title": "Top 25 CTF FGTE 0",
     "issuer": "FGTE",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Finished among the top 25 participants in the March 2026 edition of Flag Gate CTF.",
     "imageUrl": "/assets/uploads/f8a0058b-a6b2-40b3-ad2b-41ae37c26b39.jpg",
     "date": "2026-03-15",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/f8a0058b-a6b2-40b3-ad2b-41ae37c26b39.jpg"
+    "documentUrl": null
   },
   {
     "id": "lab-introduction-to-amazon-dynamodb-aws-training-certification",
     "title": "Lab – Introduction to Amazon DynamoDB (AWS Training & Certification)",
     "issuer": "AWS Training & Certification",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Completed an introductory lab on DynamoDB, Amazon’s managed NoSQL database.",
     "imageUrl": "/assets/uploads/5bc0dff5-afdc-453c-950c-cf6d34a02a3e.jpg",
     "date": "2026-02-09",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/5bc0dff5-afdc-453c-950c-cf6d34a02a3e.jpg"
+    "documentUrl": null
   },
   {
     "id": "introduction-to-aws-key-management-service-aws-training-certification",
     "title": "Introduction to AWS Key Management Service (AWS Training & Certification)",
     "issuer": "AWS Training & Certification",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Completed an AWS course on managing encryption keys with AWS KMS.",
     "imageUrl": "/assets/uploads/8054b616-f894-4076-adfc-823f78cdb20e.jpg",
     "date": "2026-02-05",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/8054b616-f894-4076-adfc-823f78cdb20e.jpg"
+    "documentUrl": null
   },
   {
     "id": "performing-a-basic-audit-of-your-aws-environment-aws-training-certification",
     "title": "Performing a Basic Audit of Your AWS Environment (AWS Training & Certification)",
     "issuer": "AWS Training & Certification",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Completed AWS training on how to conduct a basic audit of a cloud environment.",
     "imageUrl": "/assets/uploads/f68ee0eb-4d64-45ed-97d9-5d569017fa1a.jpg",
     "date": "2026-02-02",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/f68ee0eb-4d64-45ed-97d9-5d569017fa1a.jpg"
+    "documentUrl": null
   },
   {
     "id": "introduction-to-amazon-ec2-aws-training-certification",
     "title": "Introduction to Amazon EC2 (AWS Training & Certification)",
     "issuer": "AWS Training & Certification",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Completed an introductory course on running virtual servers with Amazon EC2.",
     "imageUrl": "/assets/uploads/0ebc143c-3caa-4b88-b180-09d9b2da194f.jpg",
     "date": "2026-02-02",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/0ebc143c-3caa-4b88-b180-09d9b2da194f.jpg"
+    "documentUrl": null
   },
   {
     "id": "introduction-to-aws-identity-and-access-management-iam",
     "title": "Introduction to AWS Identity and Access Management (IAM)",
     "issuer": "AWS Training & Certification",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Completed AWS training on identities, permissions and access to cloud resources.",
     "imageUrl": "/assets/uploads/5a61f3ed-5578-46ee-ac10-b530151aeeb5.jpg",
     "date": "2026-01-29",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/5a61f3ed-5578-46ee-ac10-b530151aeeb5.jpg"
+    "documentUrl": null
   },
   {
     "id": "participant-techcomfest-ctf-competition-2026",
     "title": "Participant Techcomfest CTF Competition 2026",
     "issuer": "Polytechnic Computer Club",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Participated in the Capture the Flag competition at Techcomfest 2026, organized by Polytechnic Computer Club.",
     "imageUrl": "/assets/uploads/efe80766-92ec-482c-b9f6-000cc9136094.jpg",
     "date": "2026-01-20",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/efe80766-92ec-482c-b9f6-000cc9136094.jpg"
+    "documentUrl": null
   },
   {
     "id": "netcomp-4-0-cybersecurity-ctf-competition",
     "title": "Netcomp 4.0 Cybersecurity (CTF) Competition",
     "issuer": "Universitas Gadjah Mada",
-    "platform": null,
-    "description": "",
+    "level": "National",
+    "description": "Competed as part of a team in the cybersecurity track of NETCOMP 4.0 at Universitas Gadjah Mada.",
     "imageUrl": "/assets/uploads/b1149983-2d9e-4ad0-b274-b3695029c997-Lipsum-Sybau_page-0001.jpg",
     "date": "2026-01-11",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/b1149983-2d9e-4ad0-b274-b3695029c997-Lipsum-Sybau_page-0001.jpg"
+    "documentUrl": null
   },
   {
     "id": "cyberwave-1-0-ctf-competition",
     "title": "CyberWave 1.0 CTF Competition",
     "issuer": "JKT-Coders",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Joined the first online CyberWave CTF organized by JKT-Coders.",
     "imageUrl": "/assets/uploads/8df4a791-2910-4ac4-b176-0b0dd5a08478.png",
     "date": "2026-01-04",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/8df4a791-2910-4ac4-b176-0b0dd5a08478.png"
+    "documentUrl": null
   },
   {
     "id": "finalist-jatim-cybersecurity-competition-jcc",
     "title": "Finalist Jatim Cybersecurity Competition (JCC)",
     "issuer": "KOMINFO",
-    "platform": null,
-    "description": "",
+    "level": "Provincial",
+    "description": "Reached the finals of the 2025 cybersecurity competition for high school students across East Java.",
     "imageUrl": "/assets/uploads/d79c74b8-9ae5-4c27-9364-5f47bf92969b.jpg",
     "date": "2025-09-23",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/d79c74b8-9ae5-4c27-9364-5f47bf92969b.jpg"
+    "documentUrl": null
   },
   {
     "id": "exploraition-batch-2-48-hour-ai-digital-innovation-challenge",
     "title": "ExplorAItion Batch 2 – 48-Hour AI & Digital Innovation Challenge",
     "issuer": "Garuda Spark & Jagoan Hostingn & Ngalup.co",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Participated in a 48-hour challenge to develop a digital solution using AI.",
     "imageUrl": "/assets/uploads/e06b6fde-6ef8-4ebd-b570-1c795d599a04-Explor-AI-tion-SERTIF5.png",
     "date": "2025-12-14",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/e06b6fde-6ef8-4ebd-b570-1c795d599a04-Explor-AI-tion-SERTIF5.png"
+    "documentUrl": null
   },
   {
     "id": "blue-techno-festival-future-researcher-competition",
     "title": "Blue Techno Festival – Future Researcher Competition",
     "issuer": "Telkom University",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Took part in the Future Researchers competition at Telkom University’s Blue Techno Festival.",
     "imageUrl": "/assets/uploads/f6ce102f-8fa9-46ca-a088-565b3e9ff5b0.jpg",
     "date": "2025-12-10",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/f6ce102f-8fa9-46ca-a088-565b3e9ff5b0.jpg"
+    "documentUrl": null
   },
   {
     "id": "wreck-it-6-0-ctf-competition",
     "title": "Wreck IT 6.0 CTF Competition",
     "issuer": "PSSN (Politeknik Siber dan Sandi Negara)",
-    "platform": null,
-    "description": "",
+    "level": "National",
+    "description": "Represented team NullByte in the sixth edition of the Poltek SSN Capture the Flag competition.",
     "imageUrl": "/assets/uploads/7cb9a9ee-ea58-41b8-979c-c1f07aaa8cdb.jpg",
     "date": "2025-10-22",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/7cb9a9ee-ea58-41b8-979c-c1f07aaa8cdb.jpg"
+    "documentUrl": null
   },
   {
     "id": "hackerone-cybersecurity-webinar-participation",
     "title": "HackerOne Cybersecurity Webinar Participation",
     "issuer": "Codelamp",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Attended Codelamp Indonesia’s webinar on HackerOne with bug hunter Agung Lages.",
     "imageUrl": "/assets/uploads/368065c8-812a-4bbc-a2de-ddbd9ec75b47.jpg",
     "date": "2025-10-12",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/368065c8-812a-4bbc-a2de-ddbd9ec75b47.jpg"
+    "documentUrl": null
   },
   {
     "id": "awarded-gold-medal-in-informatics-with-a-distinction",
     "title": "Awarded Gold Medal in Informatics with A+ Distinction",
     "issuer": "PON INDONESIA",
-    "platform": null,
-    "description": "",
+    "level": "National",
+    "description": "Earned gold with an A+ in the junior high school informatics category at PKAN 2024.",
     "imageUrl": "/assets/uploads/14393911-4c7f-4f18-a4af-42b97be8da73.jpg",
     "date": "2024-12-22",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/14393911-4c7f-4f18-a4af-42b97be8da73.jpg"
+    "documentUrl": null
   },
   {
     "id": "awarded-gold-medal-in-mathematics-with-a-distinction",
     "title": "Awarded Gold Medal in Mathematics with A+ Distinction",
     "issuer": "PON INDONESIA",
-    "platform": null,
-    "description": "",
+    "level": "National",
+    "description": "Earned gold with an A+ in the junior high school mathematics category at PKAN 2024.",
     "imageUrl": "/assets/uploads/d48a9f27-4182-4164-be50-918a846f0255.jpg",
     "date": "2024-12-22",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/d48a9f27-4182-4164-be50-918a846f0255.jpg"
+    "documentUrl": null
   },
   {
     "id": "environmental-sustainability-training-waste-oil-recycling",
     "title": "Environmental Sustainability Training – Waste Oil Recycling",
     "issuer": "PPG Universitas Malang",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Learned to turn used cooking oil into solid soap during a workshop at SMP Negeri 11 Malang.",
     "imageUrl": "/assets/uploads/570457b3-609a-42d0-b711-7291d6359f1e.jpg",
     "date": "2024-05-20",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/570457b3-609a-42d0-b711-7291d6359f1e.jpg"
+    "documentUrl": null
   },
   {
     "id": "completed-a-2-week-online-course-in-introduction-to-digital-marketing",
     "title": "Completed a 2-week online course in Introduction to Digital Marketing",
     "issuer": "RevoU",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Completed RevoU’s two-week online introduction to digital marketing.",
     "imageUrl": "/assets/uploads/720b3cce-4299-445c-8e06-ff9cf4871c43.jpg",
     "date": "2024-02-29",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/720b3cce-4299-445c-8e06-ff9cf4871c43.jpg"
+    "documentUrl": null
   },
   {
     "id": "certified-in-creative-writing-juara-poet-academy-62-hours",
     "title": "Certified in Creative Writing – Juara Poet Academy (62 Hours)",
     "issuer": "Nyalanesia",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Completed 62 hours of poetry and creative writing workshops at Nyalanesia’s Akademi Penyair Juara.",
     "imageUrl": "/assets/uploads/8777ee84-8adb-4341-b6e0-beb4fd4c60bc.png",
     "date": "2024-01-17",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/8777ee84-8adb-4341-b6e0-beb4fd4c60bc.png"
+    "documentUrl": null
   },
   {
     "id": "basic-design-content-creation-canva-webinar",
     "title": "Basic Design & Content Creation – Canva Webinar",
     "issuer": "BanyakBacaID",
-    "platform": null,
-    "description": "",
+    "level": null,
+    "description": "Attended a webinar on basic design and creating visual content with Canva.",
     "imageUrl": "/assets/uploads/9f371314-5a57-418c-bd2d-95271c1b9d79.png",
     "date": "2023-09-18",
     "proofScore": null,
-    "documentUrl": "/assets/uploads/9f371314-5a57-418c-bd2d-95271c1b9d79.png"
+    "documentUrl": null
   }
 ]

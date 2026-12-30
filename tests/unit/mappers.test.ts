@@ -54,7 +54,7 @@ describe("helpers", () => {
 
 describe("achievement + profile", () => {
   it("computes year; no inflated fallback score, ranked titles are notable", () => {
-    const a = toAchievement({ id: "a", title: "Top 20", issuer: "DCSC", platform: null, description: null, imageUrl: "/x.png", date: new Date("2026-05-01"), proofScore: null, documentUrl: null });
+    const a = toAchievement({ id: "a", title: "Top 20", issuer: "DCSC", level: null, description: null, imageUrl: "/x.png", date: new Date("2026-05-01"), proofScore: null, documentUrl: null });
     expect(a.year).toBe(2026);
     expect(a.proofScore).toBeNull();
     expect(a.weight).toBe(5);
@@ -78,7 +78,7 @@ describe("legacy relative upload paths", () => {
     expect(normalizeMediaUrl("  ")).toBeNull();
   });
   it("mapper accepts legacy achievement upload paths", () => {
-    const a = toAchievement({ id: "a", title: "x", issuer: null, platform: null, description: null, imageUrl: "api/public/uploads/a.jpg", date: null, proofScore: null, documentUrl: null });
+    const a = toAchievement({ id: "a", title: "x", issuer: null, level: null, description: null, imageUrl: "api/public/uploads/a.jpg", date: null, proofScore: null, documentUrl: null });
     expect(a.imageUrl).toBe("/assets/uploads/a.jpg");
   });
 });

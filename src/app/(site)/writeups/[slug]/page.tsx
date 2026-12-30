@@ -91,19 +91,23 @@ export default async function WriteupPage({ params }: Params) {
       ]),
     ],
   };
+  // SplitHeading keeps words intact, so reserve extra space for long words on narrow screens.
+  const titleSize = /\S{9,}/.test(w.title)
+    ? "text-[min(10.5vw,3rem)] md:text-[min(10.5vw,6rem)]"
+    : "text-5xl md:text-8xl";
   return (
     <main className="mx-auto max-w-[1600px] px-4 pt-32 pb-24 md:px-8 md:pt-44">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <Link href="/writeups" className="meta hover:text-foreground">
         ← writeups
       </Link>
-      <header className="mt-8 border-b border-border pb-10">
+      <header className="mt-8 border-b border-border pb-10 [overflow-wrap:anywhere]">
         <p className="meta">
           <span className="text-primary">{w.category}</span>
           {w.difficulty && ` · ${w.difficulty}`}
           {w.competition && ` · ${w.competition}`} · {formatDate(w.date)}
         </p>
-        <SplitHeading as="h1" text={w.title} deferUntilIdle keepWordsTogether className="mt-4 max-w-6xl font-display text-5xl leading-[0.9] font-black tracking-[-0.04em] md:text-8xl" />
+        <SplitHeading as="h1" text={w.title} deferUntilIdle keepWordsTogether className={`mt-4 max-w-6xl font-display leading-[0.9] font-black tracking-[-0.04em] ${titleSize}`} />
         {w.summary && <p className="mt-8 max-w-2xl text-lg text-muted-foreground">{w.summary}</p>}
         {w.tags.length > 0 && (
           <ul className="mt-6 flex flex-wrap gap-2">

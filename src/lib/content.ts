@@ -4,10 +4,11 @@ import { cache } from "react";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { blogPosts, publishedPosts } from "@/lib/blog";
 import { achievementWeight } from "@/lib/achievements";
 import { normalizeCategory, sortSkillsPwnFirst } from "@/lib/data/mappers";
 import { isHeroNameLineGroupingValid, resolveHeroNameLines } from "@/lib/hero-name";
-import { normalizeBasePath } from "@/lib/site-config";
+import { normalizeBasePath, SITE_BASE_URL } from "@/lib/site-config";
 import type { AchievementItem, Attachment, Profile, ProjectItem, WriteupDetail, WriteupSummary } from "@/lib/types";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
@@ -111,7 +112,7 @@ const achievementSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   issuer: z.string().nullable().default(null),
-  platform: z.string().nullable().default(null),
+  level: z.enum(["International", "National", "Provincial", "City / Regency", "Internal"]).nullable().default(null),
   description: z.string().default(""),
   imageUrl: z.string().nullable().default(null),
   date: z.string().nullable().default(null),
@@ -350,9 +351,9 @@ export const listAchievements = cache(async (): Promise<AchievementItem[]> => {
     id: item.id,
     title: item.title,
     issuer: item.issuer ?? null,
-    platform: item.platform ?? null,
-    description: item.description,
-    imageUrl: item.imageUrl ?? null,
+    level: item.level ?? null,
+    description: item.description.trim() === "-" ? "" : item.description.trim(),
+    imageUrl: item.imageUrl?.startsWith(SITE_BASE_URL + "/assets/uploads/") ? item.imageUrl.slice(SITE_BASE_URL.length) : item.imageUrl ?? null,
     date: item.date ? new Date(item.date.slice(0, 10) + "T00:00:00.000Z").toISOString() : null,
     year: item.date ? Number(item.date.slice(0, 4)) : null,
     proofScore: item.proofScore ?? null,
@@ -381,3 +382,5 @@ export const getSiteConfig = cache(async (): Promise<SiteConfig> => readJson("si
 export function publishedSlugs(): string[] {
   return loadAllArticles().filter((item) => item.metadata.status === "published").map((item) => item.metadata.slug);
 }
+
+export const listBlogPosts = cache(() => publishedPosts(readJson("blog.json", blogPosts)));

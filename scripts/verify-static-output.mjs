@@ -69,7 +69,7 @@ const published = walkFiles(path.join(CONTENT, "writeups"))
 
 if (!existsSync(OUT)) fail("Missing dist/ directory; run the production build first.");
 
-for (const pathname of ["/", "/about", "/projects", "/achievements", "/writeups", "/ctf", "/links"]) {
+for (const pathname of ["/", "/blog", "/about", "/projects", "/achievements", "/writeups", "/ctf", "/links"]) {
   if (!existsSync(outputForRoute(pathname))) fail("Missing static output: " + pathname);
 }
 for (const file of ["robots.txt", "sitemap.xml"]) if (!existsSync(path.join(OUT, file))) fail("Missing static output: " + file);
@@ -89,7 +89,7 @@ if (sitemapUrls.some((url) => !url.startsWith(SITE.baseUrl + "/"))) {
   fail("Sitemap contains a URL outside the configured canonical origin/basePath.");
 }
 
-const staticRoutes = ["/", "/writeups", "/projects", "/achievements", "/about", "/links"];
+const staticRoutes = ["/", "/blog", "/writeups", "/projects", "/achievements", "/about", "/links"];
 for (const pathname of staticRoutes) {
   if (!sitemapUrls.includes(route(pathname))) fail("Static page missing from sitemap: " + pathname);
 }
@@ -109,9 +109,17 @@ for (const project of projects) {
   if (!sitemapUrls.includes(expected)) fail("Project detail missing from sitemap: " + project.id);
 }
 
-const expectedUrlCount = staticRoutes.length + published.length + projects.length;
+const posts = readJson("blog.json");
+for (const post of posts) {
+  const pathname = "/blog/" + post.slug;
+  const publishedPost = post.status === "published";
+  if (existsSync(outputForRoute(pathname)) !== publishedPost || sitemapUrls.includes(route(pathname)) !== publishedPost) {
+    fail("Output or sitemap disagrees with blog status for " + post.slug);
+  }
+}
+const expectedUrlCount = posts.filter((post) => post.status === "published").length + staticRoutes.length + published.length + projects.length;
 if (sitemapUrls.length !== expectedUrlCount) {
-  fail(`Expected ${expectedUrlCount} canonical sitemap URLs (6 static + ${published.length} writeups + ${projects.length} projects), found ${sitemapUrls.length}.`);
+  fail(`Expected ${expectedUrlCount} canonical sitemap URLs (${staticRoutes.length} static + published blog posts + ${published.length} writeups + ${projects.length} projects), found ${sitemapUrls.length}.`);
 }
 
 const sourceUploads = walkFiles(path.join(PUBLIC, "assets", "uploads"));

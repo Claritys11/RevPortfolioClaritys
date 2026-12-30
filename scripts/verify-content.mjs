@@ -121,6 +121,26 @@ for (const [label, records] of [["projects.json", projects], ["achievements.json
   }
 }
 
+const posts = readJson("blog.json");
+if (!Array.isArray(posts)) fail("blog.json must be an array");
+else {
+  const slugs = new Set();
+  for (const post of posts) {
+    if (!post?.slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) || slugs.has(post.slug)) {
+      fail("Missing, invalid or duplicate blog slug: " + post?.slug);
+      continue;
+    }
+    slugs.add(post.slug);
+    if (!["draft", "published"].includes(post.status)) fail("Invalid blog status: " + post.slug);
+    const check = (url) => {
+      if (typeof url === "string" && url.startsWith(site.url + "/")) url = url.slice(site.url.length);
+      verifyAsset(url, "blog/" + post.slug);
+    };
+    check(post.cover);
+    for (const match of String(post.content).matchAll(/<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']/gi)) check(match[1]);
+  }
+}
+
 const writeupRoot = path.join(CONTENT, "writeups");
 let publishedCount = 0;
 let draftCount = 0;

@@ -26,18 +26,18 @@ export function WriteupIndex({ items, numbered = true }: { items: WriteupSummary
               onTouchStart={() => router.prefetch(w.href)}
               onPointerEnter={() => setHover(w.cover)}
               onPointerLeave={() => setHover(null)}
-              className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 py-5 transition-colors md:grid-cols-[3rem_1fr_10rem_10rem_7rem] md:py-6"
+              className="group grid grid-cols-[2.5rem_minmax(0,1fr)] [overflow-wrap:anywhere] items-baseline gap-x-4 gap-y-1 py-5 transition-colors lg:grid-cols-[3rem_minmax(0,1fr)_10rem_10rem_7rem] md:py-6"
             >
               <span className="font-mono text-xs text-muted-foreground">{numbered ? String(i + 1).padStart(2, "0") : ""}</span>
-              <span className="font-display text-2xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2 group-hover:text-primary md:text-4xl">
+              <span className="font-display text-2xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2 group-hover:text-primary md:text-3xl lg:text-4xl">
                 {w.title}
               </span>
-              <span className="meta col-start-2 md:col-start-auto">
+              <span className="meta col-start-2 lg:col-start-auto">
                 {w.category}
                 {w.difficulty ? ` · ${w.difficulty}` : ""}
               </span>
-              <span className="meta col-start-2 md:col-start-auto">{w.competition || "—"}</span>
-              <span className="meta col-start-2 md:col-start-auto md:text-right">{formatDate(w.date)}</span>
+              <span className="meta col-start-2 lg:col-start-auto">{w.competition || "—"}</span>
+              <span className="meta col-start-2 lg:col-start-auto lg:text-right">{formatDate(w.date)}</span>
             </Link>
           </li>
         ))}

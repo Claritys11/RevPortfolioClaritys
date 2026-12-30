@@ -805,6 +805,12 @@ test("vertical scrolling over achievement certificates never reorders them", asy
   }
 
   if (info.project.name !== "reduced-motion") {
+    // Let smooth scrolling settle before aiming the horizontal drag at the card.
+    if (info.project.name === "desktop") {
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(initialScroll + 359);
+    }
+    await firstCard.evaluate((card) => card.scrollIntoView({ block: "center", behavior: "instant" }));
+    await firstCard.hover({ trial: true });
     const dragBounds = await firstCard.boundingBox();
     expect(dragBounds).not.toBeNull();
     const dragStart = { x: dragBounds!.x + dragBounds!.width / 2, y: dragBounds!.y + dragBounds!.height / 2 };
@@ -821,5 +827,28 @@ test("vertical scrolling over achievement certificates never reorders them", asy
       await page.mouse.up();
     }
     await expect.poll(() => cards.locator("h3").allTextContents()).not.toEqual(orderBefore);
+  }
+});
+
+test("record years clear the timeline across phone, tablet and desktop widths", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "This check resizes the same page across breakpoints.");
+  await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
+  for (const path of ["achievements", ""]) {
+    await page.goto(sitePath(path));
+    await page.evaluate(() => document.fonts.ready);
+    const years = page.locator(".tl-group h3");
+    await expect(years.first()).toBeAttached();
+    for (const width of [320, 390, 767, 768, 820, 912, 1024, 1280]) {
+      await page.setViewportSize({ width, height: width === 820 ? 390 : 850 });
+      const gaps = await years.evaluateAll((headings) => headings.map((heading) => {
+        // The grid cell can fit while the year painted inside it still overlaps the line.
+        const range = document.createRange();
+        range.selectNodeContents(heading);
+        const text = range.getBoundingClientRect();
+        const timeline = heading.nextElementSibling!.getBoundingClientRect();
+        return Math.max(timeline.top - text.bottom, timeline.left - text.right);
+      }));
+      expect(Math.min(...gaps), path + " at " + width).toBeGreaterThanOrEqual(10);
+    }
   }
 });

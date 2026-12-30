@@ -146,7 +146,7 @@ export default async function ProjectDetailPage({ params }: Params) {
             {statusText(project.status) && <span>{statusText(project.status)}</span>}
           </div>
         </div>
-        <SplitHeading as="h1" text={project.title} deferUntilIdle keepWordsTogether className="mt-5 mb-8 max-w-6xl font-display text-[14vw] leading-[0.86] font-black tracking-[-0.05em] md:text-[8vw]" />
+        <SplitHeading as="h1" text={project.title} deferUntilIdle keepWordsTogether className="mt-5 mb-8 max-w-6xl font-display text-[11.8vw] leading-[0.86] font-black tracking-[-0.05em] md:text-[8vw]" />
         {lead && <p className="project-detail-lead">{lead}</p>}
       </header>
 

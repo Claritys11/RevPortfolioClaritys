@@ -20,7 +20,7 @@ const data = vi.hoisted(() => ({
 vi.mock("@/lib/data/projects", () => ({ listProjects: async () => data.projects }));
 vi.mock("@/lib/data/writeups", () => ({ listWriteups: async () => [] }));
 vi.mock("@/lib/data/achievements", () => ({ listAchievements: async () => [] }));
-vi.mock("@/lib/content", () => ({ getSiteConfig: async () => ({ trailingSlash: true }) }));
+vi.mock("@/lib/content", () => ({ listBlogPosts: () => [], getSiteConfig: async () => ({ trailingSlash: true }) }));
 vi.mock("@/lib/site", () => ({ siteUrl: () => "https://claritys.web.id" }));
 
 import sitemap from "@/app/sitemap";

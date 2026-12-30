@@ -72,8 +72,8 @@ export default async function ProjectsPage() {
           <article key={p.id} className={i % 2 ? "md:mt-32" : ""}>
             <Media src={p.imageUrl} alt={p.title} eager={i === 0} className="aspect-[4/3] w-full" />
             <div className="mt-5 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-              <h2 className="font-display text-3xl font-semibold tracking-tight"><Link href={`/projects/${encodeURIComponent(p.id)}`} className="hover:text-primary">{p.title}</Link></h2>
-              <span className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+              <h2 className="font-display text-3xl font-semibold tracking-tight [overflow-wrap:anywhere]"><Link href={`/projects/${encodeURIComponent(p.id)}`} className="hover:text-primary">{p.title}</Link></h2>
+              <span className="flex max-w-full flex-wrap items-center gap-2 [overflow-wrap:anywhere]">
                 <ProjectTypeBadge type={p.projectType} />
                 <span className="meta">{p.category}</span>
               </span>

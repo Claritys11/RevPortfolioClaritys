@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/writeups", label: "Writeups" },
   { href: "/projects", label: "Projects" },
   { href: "/achievements", label: "Record" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
 ];
 

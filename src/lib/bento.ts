@@ -23,9 +23,9 @@ export function toMediaItems(items: AchievementItem[]) {
       id: a.id,
       type: "image" as const,
       title: a.title,
-      desc: [a.issuer ?? a.platform, monthYear(a.date)].filter(Boolean).join(" · "),
+      desc: [a.level, a.issuer, monthYear(a.date)].filter(Boolean).join(" · "),
       url: a.imageUrl!,
       span: bentoSpan(i),
-      ...(a.documentUrl ? { link: a.documentUrl } : {}),
+      ...(a.documentUrl && /\.pdf(?:[?#]|$)/i.test(a.documentUrl) ? { link: a.documentUrl } : {}),
     }));
 }

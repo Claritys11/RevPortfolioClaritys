@@ -56,7 +56,7 @@ export type ProjectItem = {
   internal?: ProjectInternal;
   gallery?: { src: string; alt: string }[];
 };
-export type AchievementItem = { id: string; title: string; issuer: string | null; platform: string | null; description: string; imageUrl: string | null; date: string | null; year: number | null; proofScore: number | null; weight: number; documentUrl: string | null };
+export type AchievementItem = { id: string; title: string; issuer: string | null; level?: string | null; description: string; imageUrl: string | null; date: string | null; year: number | null; proofScore: number | null; weight: number; documentUrl: string | null };
 export type Skill = { name: string; level: number };
 export type JourneyItem = { role: string; company: string; period: string; desc: string };
 export type EducationItem = { level: string; school: string; period: string };

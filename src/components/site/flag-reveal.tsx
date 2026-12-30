@@ -31,7 +31,7 @@ export function FlagReveal({ flag }: { flag: string }) {
       <p className="meta mb-3">flag</p>
       {shown ? (
         <div className="flex flex-wrap items-center gap-4">
-          <span className="relative inline-block">
+          <span className="relative inline-block max-w-full">
             <code ref={textRef} className="font-mono text-lg break-all text-primary">
               {flag}
             </code>
@@ -47,8 +47,8 @@ export function FlagReveal({ flag }: { flag: string }) {
           </button>
         </div>
       ) : (
-        <button type="button" onClick={reveal} className="group flex items-center gap-4" aria-label="Reveal flag">
-          <span className="font-mono text-lg tracking-tight text-foreground/80 transition-colors select-none group-hover:text-primary/70" aria-hidden>
+        <button type="button" onClick={reveal} className="group flex max-w-full flex-wrap items-center gap-3" aria-label="Reveal flag">
+          <span className="max-w-full overflow-hidden whitespace-nowrap font-mono text-lg tracking-tight text-foreground/80 transition-colors select-none group-hover:text-primary/70" aria-hidden>
             {mask}
           </span>
           <span className="meta group-hover:text-primary">click to reveal</span>

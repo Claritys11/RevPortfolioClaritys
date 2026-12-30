@@ -402,6 +402,7 @@ html[data-intro] {
 
 /* Writeup article */
 .writeup-prose {
+  overflow-wrap: anywhere;
   max-width: 72ch;
   font-size: 1.0625rem;
   line-height: 1.75;
